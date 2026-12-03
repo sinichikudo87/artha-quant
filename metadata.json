@@ -1,0 +1,6 @@
+{
+  "name": "ArthaQuant — Analisa Saham & Prediksi AI",
+  "description": "Terminal analisa saham multi-provider dengan grafik interaktif profesional, notifikasi real-time perubahan harga signifikan, analisis sentimen pasar, dan prediksi tren berbasis AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
