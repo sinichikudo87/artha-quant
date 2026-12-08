@@ -19,7 +19,7 @@ export function PWAInstallButton() {
         onClick={() => {
           void install();
         }}
-        aria-label="Pasang aplikasi Wita horee"
+        aria-label="Pasang aplikasi Wita Trade"
         className="h-8 sm:h-9 px-2.5 sm:px-3 inline-flex items-center gap-1.5 rounded-lg border border-sky-500/50 bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
       >
         <Download className="w-3.5 h-3.5" />
@@ -47,7 +47,7 @@ export function PWAInstallButton() {
             <div className="w-full max-w-sm rounded-t-2xl sm:rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 shadow-2xl">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-sm font-display font-semibold text-slate-900 dark:text-white">
-                  Pasang Wita horee di iPhone / iPad
+                  Pasang Wita Trade di iPhone / iPad
                 </h3>
                 <button
                   type="button"

@@ -7,10 +7,10 @@ export function getAppBaseUrl(): string {
 }
 
 export const SEO_CONFIG = {
-  siteName: 'Wita horee',
-  title: 'Wita horee — Analisa Saham & Prediksi AI',
+  siteName: 'Wita Trade',
+  title: 'Wita Trade — Analisa Saham & Prediksi AI',
   description:
-    'Analisa saham IDX dan global real-time dengan grafik interaktif, backtest strategi, paper trading, dan prediksi AI di Wita horee.',
+    'Analisa saham IDX dan global real-time dengan grafik interaktif, backtest strategi, paper trading, dan prediksi AI di Wita Trade.',
   keywords: [
     'analisa saham',
     'saham IDX',
@@ -22,6 +22,6 @@ export const SEO_CONFIG = {
     'paper trading',
     'backtest strategi',
     'indikator teknikal',
-    'Wita horee',
+    'Wita Trade',
   ],
 } as const;

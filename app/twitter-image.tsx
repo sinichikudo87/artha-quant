@@ -1,6 +1,6 @@
 import OpenGraphImage from './opengraph-image';
 
-export const alt = 'Wita horee — Analisa Saham & Prediksi AI';
+export const alt = 'Wita Trade — Analisa Saham & Prediksi AI';
 export const size = {
   width: 1200,
   height: 630,

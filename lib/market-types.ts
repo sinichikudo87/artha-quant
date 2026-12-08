@@ -358,3 +358,34 @@ export interface BacktestResult {
   trades: BacktestTrade[];
 }
 
+export interface IndodaxMarketPair {
+  pair: string;
+  label: string;
+  unit: string;
+  lastPrice: number;
+  buyPrice: number;
+  sellPrice: number;
+  high: number;
+  low: number;
+  volIdr: number;
+  chartSymbol: string;
+}
+
+export interface IndodaxOpenOrder {
+  orderId: string;
+  pair: string;
+  type: 'buy' | 'sell';
+  price: number;
+  orderAmount: number;
+  remainAmount: number;
+  submitTime: number;
+}
+
+export interface IndodaxAccountSnapshot {
+  configured: boolean;
+  balances: Record<string, number>;
+  openOrders: IndodaxOpenOrder[];
+  markets: IndodaxMarketPair[];
+  accountError?: string;
+  fetchedAt: number;
+}

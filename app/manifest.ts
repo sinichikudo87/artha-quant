@@ -3,8 +3,8 @@ import type { MetadataRoute } from 'next';
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: '/',
-    name: 'Wita horee — Analisa Saham & Prediksi AI',
-    short_name: 'Wita horee',
+    name: 'Wita Trade — Analisa Saham & Prediksi AI',
+    short_name: 'Wita Trade',
     description:
       'Terminal analisa saham multi-provider dengan grafik interaktif, data IDX, notifikasi real-time, dan prediksi AI.',
     start_url: '/',

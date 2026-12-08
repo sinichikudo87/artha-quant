@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wita-horee-v2';
+const CACHE_NAME = 'wita-trade-v1';
 const APP_SHELL = ['/icon.svg', '/pwa-192x192.png', '/pwa-512x512.png'];
 
 self.addEventListener('install', (event) => {

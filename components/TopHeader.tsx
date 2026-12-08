@@ -189,7 +189,7 @@ export function TopHeader({
             onClick={() => onTabChange('chart')}
             className="text-sm sm:text-base lg:text-lg font-display font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 rounded"
           >
-            Wita horee
+            Wita Trade
           </button>
 
           {/* Global Ticker Search (Tablet/Desktop) */}

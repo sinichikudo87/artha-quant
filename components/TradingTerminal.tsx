@@ -10,6 +10,7 @@ import {
   Briefcase,
   Building2,
   Calculator,
+  Coins,
   Database,
   Filter,
   FlaskConical,
@@ -57,6 +58,7 @@ import { AlertsNotificationPanel } from './AlertsNotificationPanel';
 import { FundamentalsPanel } from './FundamentalsPanel';
 import { RiskCalculatorPanel } from './RiskCalculatorPanel';
 import { PaperTradingPanel } from './PaperTradingPanel';
+import { IndonesiaLiveBrokerPanel } from './IndonesiaLiveBrokerPanel';
 import { BacktestPanel } from './BacktestPanel';
 import { MacroTickerStrip } from './MacroTickerStrip';
 import { OfflineIndicator } from './PWAInstallButton';
@@ -126,11 +128,13 @@ function playAlertChime() {
 }
 
 type ChartDockTab = 'risk' | 'backtest' | 'fundamentals' | 'providers';
+type PortfolioSubTab = 'paper' | 'live_id';
 
 export function TradingTerminal() {
   const [isDark, setIsDark] = useState(true);
   const [activeTab, setActiveTab] = useState<ActiveWorkspaceTab>('chart');
   const [chartDockTab, setChartDockTab] = useState<ChartDockTab>('risk');
+  const [portfolioTab, setPortfolioTab] = useState<PortfolioSubTab>('paper');
   const [storageReady, setStorageReady] = useState(false);
 
   const [watchlistSymbols, setWatchlistSymbols] = useState<string[]>(INITIAL_WATCHLIST);
@@ -1616,32 +1620,82 @@ export function TradingTerminal() {
               transition={{ duration: 0.14 }}
               className="space-y-3.5 sm:space-y-5"
             >
-              <PaperTradingPanel
-                portfolio={paperPortfolio}
-                activeSymbol={activeSymbol}
-                activeName={marketData?.name ?? activeSymbol}
-                activeCurrency={marketData?.currency ?? 'IDR'}
-                activePrice={marketData?.consensusPrice ?? 0}
-                quotes={watchlistQuotes}
-                onBuy={handleBuyPaperOrder}
-                onSellPosition={handleSellPaperPosition}
-                onResetPortfolio={handleResetPaperPortfolio}
-                onSelectSymbol={(sym) => {
-                  handleSelectSymbol(sym);
-                  handleTabChange('chart');
-                }}
-              />
-              <RiskCalculatorPanel
-                symbol={activeSymbol}
-                name={marketData?.name ?? activeSymbol}
-                currency={marketData?.currency ?? 'IDR'}
-                currentPrice={marketData?.consensusPrice ?? 0}
-                candles={marketData?.candles ?? []}
-                aiAnalysis={aiAnalysis}
-                tradePlan={tradePlan}
-                onChangeTradePlan={setTradePlan}
-                onExecutePaperOrder={handleBuyPaperOrder}
-              />
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-[#0B101B] border border-slate-200 dark:border-slate-800/80 rounded-xl lg:rounded-lg px-3 py-2">
+                <div className="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <button
+                    type="button"
+                    onClick={() => setPortfolioTab('paper')}
+                    className={`h-8 px-3 inline-flex items-center gap-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                      portfolioTab === 'paper'
+                        ? 'bg-sky-600 text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <Briefcase className="w-3.5 h-3.5" />
+                    <span>Simulasi Paper Trading</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPortfolioTab('live_id')}
+                    className={`h-8 px-3 inline-flex items-center gap-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                      portfolioTab === 'live_id'
+                        ? 'bg-amber-600 text-white'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <Coins className="w-3.5 h-3.5" />
+                    <span>Eksekusi Riil (Indodax & IDX)</span>
+                  </button>
+                </div>
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {portfolioTab === 'paper'
+                    ? 'Akun virtual IDR lokal di browser Anda'
+                    : 'Koneksi API Spot Indodax + Tiket Order Cepat BEI'}
+                </span>
+              </div>
+
+              {portfolioTab === 'paper' ? (
+                <>
+                  <PaperTradingPanel
+                    portfolio={paperPortfolio}
+                    activeSymbol={activeSymbol}
+                    activeName={marketData?.name ?? activeSymbol}
+                    activeCurrency={marketData?.currency ?? 'IDR'}
+                    activePrice={marketData?.consensusPrice ?? 0}
+                    quotes={watchlistQuotes}
+                    onBuy={handleBuyPaperOrder}
+                    onSellPosition={handleSellPaperPosition}
+                    onResetPortfolio={handleResetPaperPortfolio}
+                    onSelectSymbol={(sym) => {
+                      handleSelectSymbol(sym);
+                      handleTabChange('chart');
+                    }}
+                  />
+                  <RiskCalculatorPanel
+                    symbol={activeSymbol}
+                    name={marketData?.name ?? activeSymbol}
+                    currency={marketData?.currency ?? 'IDR'}
+                    currentPrice={marketData?.consensusPrice ?? 0}
+                    candles={marketData?.candles ?? []}
+                    aiAnalysis={aiAnalysis}
+                    tradePlan={tradePlan}
+                    onChangeTradePlan={setTradePlan}
+                    onExecutePaperOrder={handleBuyPaperOrder}
+                  />
+                </>
+              ) : (
+                <IndonesiaLiveBrokerPanel
+                  activeSymbol={activeSymbol}
+                  activePrice={marketData?.consensusPrice ?? 0}
+                  activeCurrency={marketData?.currency ?? 'IDR'}
+                  tradePlan={tradePlan}
+                  autoRefreshSec={autoRefreshSec}
+                  onSelectChartSymbol={(sym) => {
+                    handleSelectSymbol(sym);
+                    handleTabChange('chart');
+                  }}
+                />
+              )}
             </motion.div>
           )}
 
